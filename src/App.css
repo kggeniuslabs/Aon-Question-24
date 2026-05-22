@@ -1,0 +1,225 @@
+:root {
+  --bg-main: #f7f5ff;
+  --bg-accent-a: #ffd5b8;
+  --bg-accent-b: #c9d8ff;
+  --ink-900: #211740;
+  --ink-700: #4f4276;
+  --surface: #ffffff;
+  --surface-soft: #f1ecff;
+  --brand: #4b3df2;
+  --brand-strong: #3629c7;
+  --danger: #e63946;
+  --danger-strong: #a71824;
+  --error: #b3261e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at 10% 15%, var(--bg-accent-a) 0%, transparent 38%),
+    radial-gradient(circle at 95% 85%, var(--bg-accent-b) 0%, transparent 42%),
+    var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-title {
+  font-size: 2rem;
+  color: var(--ink-900);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.open-btn {
+  margin-top: 18px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: linear-gradient(120deg, #ff7a59, #4b3df2);
+  box-shadow: 0 8px 20px rgba(75, 61, 242, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(75, 61, 242, 0.35);
+}
+
+.card {
+  width: min(600px, 95vw);
+  background: linear-gradient(165deg, var(--surface) 0%, var(--surface-soft) 100%);
+  border-radius: 20px;
+  padding: 22px;
+  text-align: left;
+  box-shadow: 0 18px 34px rgba(33, 23, 64, 0.16);
+  animation: fadeIn 0.45s ease;
+}
+
+.card-title {
+  color: var(--ink-700);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 4px solid #ff7a59;
+}
+
+.card h2 {
+  color: var(--ink-900);
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--ink-700);
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  padding: 20px 12px;
+  background: rgba(16, 12, 35, 0.56);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: min(600px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  animation: slideDown 0.3s ease;
+}
+
+.modal-content h2 {
+  color: var(--ink-900);
+  margin-bottom: 8px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 11px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #d8cffd;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--ink-900);
+}
+
+.modal-content textarea {
+  resize: vertical;
+  min-height: 86px;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(75, 61, 242, 0.18);
+}
+
+.error {
+  display: block;
+  color: var(--error);
+  font-size: 0.78rem;
+  margin-top: -2px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-group button {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 11px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 600;
+  transition: filter 0.2s ease;
+}
+
+.btn-group button:first-child {
+  background: var(--danger);
+}
+
+.btn-group button:first-child:hover {
+  background: var(--danger-strong);
+}
+
+.btn-group button:last-child {
+  background: var(--brand);
+}
+
+.btn-group button:last-child:hover {
+  background: var(--brand-strong);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card img {
+    width: 95px;
+    height: 95px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+}
